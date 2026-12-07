@@ -8,8 +8,7 @@ Docking layouts for [zgui](https://github.com/zortax/zgui) with tab groups and n
 
 ```toml
 [patch.crates-io]
-fontique = { git = "[https://github.com/kirin-re/zgui](https://github.com/kirin-re/zgui)" }
-
+fontique = { git = "https://github.com/kirin-re/zgui" }
 ```
 
 ## Example

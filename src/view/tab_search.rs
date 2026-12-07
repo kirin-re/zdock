@@ -26,12 +26,12 @@ pub fn TabSearch(area: Area, id: NodeId) -> impl IntoView {
             PopoverTrigger(
                 variant = ButtonVariant::Ghost,
                 size = ButtonSize::IconXs,
-                class = "kd-control",
+                class = "zd-control",
                 a11y:label = "Search tabs"
             ) {
                 Icon(icon = CHEVRON_DOWN, size = IconSize::Sm)
             }
-            PopoverContent(class = "kd-search") {
+            PopoverContent(class = "zd-search") {
                 Command {
                     CommandInput(placeholder = "Search tabs", label = "Search tabs")
                     CommandList {

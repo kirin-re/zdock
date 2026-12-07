@@ -31,15 +31,15 @@ pub fn DragGhost(area: Area) -> impl IntoView {
 
     view! {
         column(
-            class = "kd-ghost",
+            class = "zd-ghost",
             a11y:hidden = true,
             attr:data-shown = move || flag(lifted().is_some()),
             attr:data-target = move || flag(lifted().is_some_and(|d| !matches!(d.phase, Phase::Over(None)))),
             style:left = move || at(|d, f| d.x - f.0 + 14.0),
             style:top = move || at(|d, f| d.y - f.1 + 12.0)
         ) {
-            text(class = "kd-ghost__title") {{title}}
-            text(class = "kd-ghost__hint") {{hint}}
+            text(class = "zd-ghost__title") {{title}}
+            text(class = "zd-ghost__hint") {{hint}}
         }
     }
 }

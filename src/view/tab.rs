@@ -49,10 +49,10 @@ pub fn DockTab(area: Area, group: NodeId, panel: PanelId) -> impl IntoView {
 
     view! {
         ContextMenu {
-            ContextMenuTrigger(class = "kd-tab-slot") {
+            ContextMenuTrigger(class = "zd-tab-slot") {
                 control(
                     node_ref = node,
-                    class = "kd-tab",
+                    class = "zd-tab",
                     tabindex = move || if active.get() { Focus::Sequential } else { Focus::Programmatic },
                     a11y:role = {Role::Tab},
                     a11y:label = label,
@@ -138,7 +138,7 @@ pub fn DockTab(area: Area, group: NodeId, panel: PanelId) -> impl IntoView {
                     CloseSlot(area = area, panel = panel)
                 }
             }
-            ContextMenuContent(class = "kd-menu") {
+            ContextMenuContent(class = "zd-menu") {
                 PanelMenu(dock = dock, group = group, panel = panel)
             }
         }

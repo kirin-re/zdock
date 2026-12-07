@@ -25,15 +25,15 @@ pub fn TabTitle(area: Area, panel: PanelId, host: Rc<DockHost>) -> impl IntoView
     view! {
         if move || tooltip.with(Option::is_some) && area.drag.with(Option::is_none) {
             Tooltip {
-                TooltipTrigger(class = "kd-tab__title") {
-                    text(class = "kd-tab__text") {{move || title.get()}}
+                TooltipTrigger(class = "zd-tab__title") {
+                    text(class = "zd-tab__text") {{move || title.get()}}
                 }
                 TooltipContent {
                     text {{move || tooltip.get().unwrap_or_default()}}
                 }
             }
         } else {
-            text(class = "kd-tab__title kd-tab__text") {{move || title.get()}}
+            text(class = "zd-tab__title zd-tab__text") {{move || title.get()}}
         }
     }
 }

@@ -23,7 +23,7 @@ pub fn GroupFrame(area: Area, id: NodeId) -> impl IntoView {
     view! {
         column(
             node_ref = node,
-            class = "kd-frame",
+            class = "zd-frame",
             style:left = move || side(0),
             style:top = move || side(1),
             style:width = move || side(2),

@@ -20,7 +20,7 @@ pub fn GroupControls(area: Area, id: NodeId) -> impl IntoView {
     let has_corner = corner.is_some();
     view! {
         row(
-            class = "kd-controls",
+            class = "zd-controls",
             on:pointer_down = |ev: &mut EventCx<'_, events::PointerDown>| ev.stop_propagation()
         ) {
             if move || dock.tabs_in(id).len() > 1 {
@@ -28,7 +28,7 @@ pub fn GroupControls(area: Area, id: NodeId) -> impl IntoView {
             }
             GroupMenu(area = area, id = id)
             if move || has_corner && at_top_corner(area, id, Corner::End) {
-                row(class = "kd-corner") {
+                row(class = "zd-corner") {
                     {corner.as_ref().map(|corner| corner())}
                 }
             }

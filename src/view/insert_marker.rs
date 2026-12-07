@@ -16,7 +16,7 @@ pub fn InsertMarker(area: Area, id: NodeId) -> impl IntoView {
 
     view! {
         box(
-            class = "kd-marker",
+            class = "zd-marker",
             a11y:hidden = true,
             attr:data-shown = move || flag(x().is_some()),
             style:left = move || x().map(|x| format!("{:.1}px", x - 1.0))

@@ -20,7 +20,7 @@ pub struct DockHost {
     pub title: Rc<dyn Fn(PanelId) -> String>,
     /// Returns the explanation shown when hovering a panel's tab, if any.
     pub tooltip: Rc<dyn Fn(PanelId) -> Option<String>>,
-    /// A second line for a panel in the tab search ("in project.kirin").
+    /// A second line for a panel in the tab search ("in src/main.rs").
     pub detail: Rc<dyn Fn(PanelId) -> Option<String>>,
     /// Returns true if a panel has unsaved changes, so its tab shows a dot instead of a close
     /// button.

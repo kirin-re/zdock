@@ -17,7 +17,7 @@ pub fn DropOverlay(area: Area) -> impl IntoView {
 
     view! {
         box(
-            class = "kd-preview",
+            class = "zd-preview",
             a11y:hidden = true,
             attr:data-shown = move || flag(preview().is_some()),
             style:left = move || at(|r| r.x),

@@ -31,15 +31,15 @@ pub fn TabStrip(area: Area, id: NodeId) -> impl IntoView {
 
     view! {
         row(
-            class = "kd-strip",
+            class = "zd-strip",
             on:pointer_down = bar
         ) {
             if move || has_start_corner && at_top_corner(area, id, Corner::Start) {
-                row(class = "kd-corner") {
+                row(class = "zd-corner") {
                     {start_corner.as_ref().map(|corner| corner())}
                 }
             }
-            row(node_ref = strip, class = "kd-tabs", a11y:role = {Role::TabList}) {
+            row(node_ref = strip, class = "zd-tabs", a11y:role = {Role::TabList}) {
                 for panel in move || dock.tabs_in(id), key = |panel: &PanelId| *panel {
                     DockTab(area = area, group = id, panel = panel)
                 }

@@ -24,12 +24,12 @@ pub fn GroupMenu(area: Area, id: NodeId) -> impl IntoView {
             DropdownMenuTrigger(
                 variant = ButtonVariant::Ghost,
                 size = ButtonSize::IconXs,
-                class = "kd-control",
+                class = "zd-control",
                 a11y:label = "Group menu"
             ) {
                 Icon(icon = ELLIPSIS, size = IconSize::Sm)
             }
-            DropdownMenuContent(class = "kd-menu") {
+            DropdownMenuContent(class = "zd-menu") {
                 {move || shown().map(|panel| view! { PanelMenu(dock = dock, group = id, panel = panel) }.into_view())}
             }
         }

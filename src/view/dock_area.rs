@@ -20,7 +20,7 @@ use crate::view::frame::GroupFrameProps;
 use crate::view::splitter::SplitterProps;
 
 /// Name under which the area's style rules are installed.
-const SHEET: &str = "kirin-dock";
+const SHEET: &str = "zdock";
 
 /// Shows `dock` with its group frames, panel content, dividers and drag feedback.
 ///
@@ -94,7 +94,7 @@ pub fn DockArea(
     view! {
         box(
             node_ref = area.field,
-            class = "kd-area",
+            class = "zd-area",
             attr:data-glide = move || flag(area.glide.get() && !area.gesture.get()),
             attr:data-dragging = dragging,
             on:key_down = move |ev| {

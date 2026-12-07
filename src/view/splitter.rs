@@ -53,7 +53,7 @@ pub fn Splitter(area: Area, key: DividerKey) -> impl IntoView {
 
     view! {
         control(
-            class = "kd-splitter",
+            class = "zd-splitter",
             tabindex = Focus::Sequential,
             a11y:role = {Role::Splitter},
             a11y:label = "Resize",
@@ -107,7 +107,7 @@ pub fn Splitter(area: Area, key: DividerKey) -> impl IntoView {
                 }
             }
         ) {
-            box(class = "kd-splitter__line")
+            box(class = "zd-splitter__line")
         }
     }
 }

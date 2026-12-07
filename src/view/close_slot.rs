@@ -24,10 +24,10 @@ pub fn CloseSlot(area: Area, panel: PanelId) -> impl IntoView {
     let label = move || format!("Close {}", (host.title)(panel));
 
     view! {
-        box(class = "kd-tab__end", attr:data-closable = move || Some(if closable() { "true" } else { "false" }.to_owned())) {
-            box(class = "kd-tab__dot", a11y:hidden = true)
+        box(class = "zd-tab__end", attr:data-closable = move || Some(if closable() { "true" } else { "false" }.to_owned())) {
+            box(class = "zd-tab__dot", a11y:hidden = true)
             control(
-                class = "kd-tab__close",
+                class = "zd-tab__close",
                 tabindex = Focus::Programmatic,
                 a11y:role = {Role::Button},
                 a11y:label = label,

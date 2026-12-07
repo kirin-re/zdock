@@ -31,7 +31,7 @@ pub fn PanelBody(area: Area, panel: PanelId) -> impl IntoView {
 
     view! {
         column(
-            class = "kd-body",
+            class = "zd-body",
             a11y:role = {Role::TabPanel},
             a11y:label = label,
             style:left = move || side(0),

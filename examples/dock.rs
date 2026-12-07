@@ -1,10 +1,10 @@
 //! A dock with a few dummy panels in nested splits, to try it by hand.
 //!
-//! `cargo run -p kirin-dock --example dock`
+//! `cargo run --example dock`
 
 use std::rc::Rc;
 
-use kirin_dock::{Dock, DockAreaProps, DockHost, DockState, Edge, PanelId, Place};
+use zdock::{Dock, DockAreaProps, DockHost, DockState, Edge, PanelId, Place};
 use zgui::prelude::*;
 use zgui::{component, css, view};
 use zgui_ui::prelude::*;
@@ -82,7 +82,7 @@ fn Example() -> impl IntoView {
         },
     )
     .with_tooltip(|panel| (panel == 1).then(|| "/src/a_rather_long_file_name_that_gets_cut.rs".to_owned()))
-    .with_detail(|panel| (panel < 2).then(|| "in example.kirin".to_owned()))
+    .with_detail(|panel| (panel < 2).then(|| "in example.project".to_owned()))
     .with_modified(move |panel| panel == 1 && modified.get())
     .with_menu(move |_| {
         AnyView::new(view! {

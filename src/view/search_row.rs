@@ -41,16 +41,16 @@ pub fn SearchRow(
     let close_label = "Close tab".to_owned();
 
     view! {
-        CommandItem(value = panel.to_string(), text = words, on_select = pick, class = "kd-row") {
-            box(class = "kd-row__check", attr:data-shown = move || flag(shown())) {
+        CommandItem(value = panel.to_string(), text = words, on_select = pick, class = "zd-row") {
+            box(class = "zd-row__check", attr:data-shown = move || flag(shown())) {
                 Icon(icon = CHECK, size = IconSize::Sm)
             }
-            column(class = "kd-row__text") {
-                text(class = "kd-row__title") {{title.clone()}}
-                {detail.clone().map(|d| view! { text(class = "kd-row__detail") {{d}} })}
+            column(class = "zd-row__text") {
+                text(class = "zd-row__title") {{title.clone()}}
+                {detail.clone().map(|d| view! { text(class = "zd-row__detail") {{d}} })}
             }
             control(
-                class = "kd-row__close",
+                class = "zd-row__close",
                 tabindex = Focus::Programmatic,
                 a11y:role = {Role::Button},
                 a11y:label = close_label.clone(),

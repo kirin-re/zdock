@@ -38,7 +38,7 @@ pub fn EmptyCenter(
     view! {
         column(
             node_ref = area.empty,
-            class = "kd-empty",
+            class = "zd-empty",
             attr:data-shown = move || flag(shown()),
             style:left = move || side(0),
             style:top = move || side(1),

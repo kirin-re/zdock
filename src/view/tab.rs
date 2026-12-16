@@ -39,6 +39,10 @@ pub fn DockTab(area: Area, group: NodeId, panel: PanelId) -> impl IntoView {
         let host = host.clone();
         move || (host.modified)(panel)
     };
+    let closable = {
+        let host = host.clone();
+        move || (host.closable)(panel)
+    };
     let lifted = move || {
         area.drag.with(|d| {
             d.as_ref().is_some_and(|d| {
@@ -60,6 +64,7 @@ pub fn DockTab(area: Area, group: NodeId, panel: PanelId) -> impl IntoView {
                     attr:data-active = move || flag(active.get()),
                     attr:data-focused = move || flag(active.get() && dock.focused() == Some(panel)),
                     attr:data-modified = move || flag(modified()),
+                    attr:data-closable = move || Some(if closable() { "true" } else { "false" }.to_owned()),
                     attr:data-lifted = move || flag(lifted()),
                     on:pointer_down = move |ev| match ev.button {
                         Some(PointerButton::Primary) => {

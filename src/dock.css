@@ -156,7 +156,6 @@
 
 /* The unsaved dot and the close button share one cell. */
 .zd-tab__end {
-    display: grid;
     position: relative;
     display: flex;
     align-items: center;
@@ -176,18 +175,11 @@
     pointer-events: none;
 }
 
-.zd-tab__close {
+.zd-tab__close.zui-button.zui-button {
     width: 18px;
     height: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--zui-radius-md);
-    background-color: transparent;
-    color: var(--zui-color-muted-foreground);
     opacity: 0;
-    outline: none;
-    transition: opacity var(--zui-motion-duration-fast, 100ms) ease;
+    transition-property: opacity, background-color, border-color, color, box-shadow;
 }
 
 .zd-tab__close .zui-icon {
@@ -195,8 +187,8 @@
     height: 12px;
 }
 
-.zd-tab[data-active="true"] .zd-tab__close,
-.zd-tab:hover .zd-tab__close {
+.zd-tab[data-active="true"] .zd-tab__close.zui-button.zui-button,
+.zd-tab:hover .zd-tab__close.zui-button.zui-button {
     opacity: 1;
 }
 
@@ -204,7 +196,7 @@
     opacity: 0.7;
 }
 
-.zd-tab[data-modified="true"] .zd-tab__close {
+.zd-tab[data-modified="true"] .zd-tab__close.zui-button.zui-button {
     opacity: 0;
 }
 
@@ -212,13 +204,8 @@
     opacity: 0;
 }
 
-.zd-tab[data-modified="true"]:hover .zd-tab__close {
+.zd-tab[data-modified="true"]:hover .zd-tab__close.zui-button.zui-button {
     opacity: 1;
-}
-
-.zd-tab__close:hover {
-    background-color: var(--zdock-hover, var(--zui-color-accent));
-    color: var(--zui-color-foreground);
 }
 
 /* Where a dragged tab would go among the tabs. */
@@ -273,14 +260,14 @@
     padding: 0 3.5px 1px 3.5px;
 }
 
-.zd-tab-add {
+.zd-tab-add.zui-button.zui-button {
     opacity: 0;
-    transition: opacity var(--zui-motion-duration-fast, 100ms) ease;
+    transition-property: opacity, background-color, border-color, color, box-shadow;
 }
 
-.zd-strip:hover .zd-tab-add,
-.zd-tab-add[data-state="open"],
-.zd-tab-add:focus-visible {
+.zd-strip:hover .zd-tab-add.zui-button.zui-button,
+.zd-tab-add.zui-button.zui-button[data-state="open"],
+.zd-tab-add.zui-button.zui-button:focus-visible {
     opacity: 1;
 }
 
@@ -466,25 +453,15 @@
     font-size: var(--zui-type-size-xs);
 }
 
-.zd-row__close {
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.zd-row__close.zui-button.zui-button {
     width: 18px;
     height: 18px;
-    border-radius: var(--zui-radius-md);
-    color: var(--zui-color-muted-foreground);
     opacity: 0;
+    transition-property: opacity, background-color, border-color, color, box-shadow;
 }
 
-.zd-row:hover .zd-row__close {
+.zd-row:hover .zd-row__close.zui-button.zui-button {
     opacity: 1;
-}
-
-.zd-row__close:hover {
-    background-color: var(--zdock-hover, var(--zui-color-accent));
-    color: var(--zui-color-foreground);
 }
 
 /* A panel that may not close now shows neither its close button nor its dot. */

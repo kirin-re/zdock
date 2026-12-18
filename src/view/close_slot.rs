@@ -2,6 +2,7 @@
 
 use zgui::prelude::*;
 use zgui::{component, view};
+use zgui_ui::prelude::*;
 use zgui_ui_icons::prelude::*;
 use zgui_ui_icons::set::mark::CROSS;
 
@@ -26,18 +27,19 @@ pub fn CloseSlot(area: Area, panel: PanelId) -> impl IntoView {
     view! {
         box(class = "zd-tab__end", attr:data-closable = move || Some(if closable() { "true" } else { "false" }.to_owned())) {
             box(class = "zd-tab__dot", a11y:hidden = true)
-            control(
-                class = "zd-tab__close",
-                tabindex = Focus::Programmatic,
-                a11y:role = {Role::Button},
+            Button(
+                variant = ButtonVariant::Ghost,
+                size = ButtonSize::IconXs,
+                class = "zd-control zd-tab__close",
+                attr:tabindex = "-1",
                 a11y:label = label,
-                on:pointer_down = move |ev| {
+                on:pointer_down = move |ev: &mut EventCx<'_, events::PointerDown>| {
                     // The tab's own press would start a drag; a middle click still closes.
                     if ev.button == Some(PointerButton::Primary) {
                         ev.stop_propagation();
                     }
                 },
-                on:click = move |_| dock.request_close(panel)
+                on:click = move |_: &mut EventCx<'_, events::Click>| dock.request_close(panel)
             ) {
                 Icon(icon = CROSS, size = IconSize::Sm)
             }

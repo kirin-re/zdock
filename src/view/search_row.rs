@@ -49,13 +49,14 @@ pub fn SearchRow(
                 text(class = "zd-row__title") {{title.clone()}}
                 {detail.clone().map(|d| view! { text(class = "zd-row__detail") {{d}} })}
             }
-            control(
-                class = "zd-row__close",
-                tabindex = Focus::Programmatic,
-                a11y:role = {Role::Button},
+            Button(
+                variant = ButtonVariant::Ghost,
+                size = ButtonSize::IconXs,
+                class = "zd-control zd-row__close",
+                attr:tabindex = "-1",
                 a11y:label = close_label.clone(),
-                on:pointer_down = move |ev| ev.stop_propagation(),
-                on:click = move |ev| {
+                on:pointer_down = move |ev: &mut EventCx<'_, events::PointerDown>| ev.stop_propagation(),
+                on:click = move |ev: &mut EventCx<'_, events::Click>| {
                     ev.stop_propagation();
                     open.set(false);
                     dock.request_close(panel);

@@ -16,12 +16,24 @@ use crate::view::area::Area;
 pub fn AddTabMenu(area: Area, id: NodeId) -> impl IntoView {
     let dock = area.dock;
     let shown = move || dock.arranged.with(|a| a.group(id).map(|g| g.active));
+    let open = Binding::controlled(
+        Signal::derive_local(move || dock.add_menu_group.get() == Some(id)),
+        move |is_open| {
+            dock.add_menu_group.update(|slot| {
+                if is_open {
+                    *slot = Some(id);
+                } else if *slot == Some(id) {
+                    *slot = None;
+                }
+            });
+        },
+    );
     view! {
         row(
             class = "zd-tab-add-slot",
             on:pointer_down = |ev: &mut EventCx<'_, events::PointerDown>| ev.stop_propagation()
         ) {
-            DropdownMenu {
+            DropdownMenu(open = open) {
                 DropdownMenuTrigger(
                     variant = ButtonVariant::Ghost,
                     size = ButtonSize::IconXs,

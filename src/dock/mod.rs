@@ -35,6 +35,8 @@ pub struct Dock {
     /// The area showing this dock while one is mounted, used to aim tabs dropped from another
     /// window.
     area: StoredValue<Option<crate::view::area::Area>, LocalStorage>,
+    /// The group whose new-tab (`+`) menu is open, if any.
+    pub(crate) add_menu_group: RwSignal<Option<NodeId>, LocalStorage>,
 }
 
 impl Dock {
@@ -52,6 +54,7 @@ impl Dock {
             arranged: Memo::new(move |_| state.with(|s| arrange(s, size.get()))),
             host: StoredValue::new_local(None),
             area: StoredValue::new_local(None),
+            add_menu_group: RwSignal::new_local(None),
         }
     }
 

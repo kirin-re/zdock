@@ -104,6 +104,28 @@ impl Dock {
         }
     }
 
+    /// Opens and focuses the new-tab (`+`) menu of the focused group.
+    ///
+    /// Without a focused panel, opens the menu of the first group. Does nothing if the host did
+    /// not set [`DockHost::add_menu`].
+    ///
+    /// [`DockHost::add_menu`]: crate::DockHost::add_menu
+    pub fn open_add_menu(self) {
+        if self.host().is_none_or(|h| h.add_menu.is_none()) {
+            return;
+        }
+        let focused = self.focused.get_untracked();
+        let group = self.state.with_untracked(|s| {
+            focused
+                .and_then(|p| s.group_of(p))
+                .or_else(|| s.groups().into_iter().next())
+                .map(|g| g.id)
+        });
+        if let Some(id) = group {
+            self.add_menu_group.set(Some(id));
+        }
+    }
+
     /// Shows the next or previous tab of the focused group, wrapping around in bar order.
     ///
     /// Without a focused panel, it works on the first group.

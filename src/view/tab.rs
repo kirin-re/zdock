@@ -39,10 +39,6 @@ pub fn DockTab(area: Area, group: NodeId, panel: PanelId) -> impl IntoView {
         let host = host.clone();
         move || (host.modified)(panel)
     };
-    let closable = {
-        let host = host.clone();
-        move || (host.closable)(panel)
-    };
     let lifted = move || {
         area.drag.with(|d| {
             d.as_ref().is_some_and(|d| {
@@ -64,14 +60,11 @@ pub fn DockTab(area: Area, group: NodeId, panel: PanelId) -> impl IntoView {
                     attr:data-active = move || flag(active.get()),
                     attr:data-focused = move || flag(active.get() && dock.focused() == Some(panel)),
                     attr:data-modified = move || flag(modified()),
-                    attr:data-closable = move || Some(if closable() { "true" } else { "false" }.to_owned()),
                     attr:data-lifted = move || flag(lifted()),
                     on:pointer_down = move |ev| match ev.button {
                         Some(PointerButton::Primary) => {
                             // A tab's press is its own, not the bar's (which may move the window).
                             ev.stop_propagation();
-                            // Captured at once, so a fast first motion that leaves the tab still drags it.
-                            ev.capture_pointer();
                             press.set_value(Some((ev.position.x.0, ev.position.y.0)));
                             dock.activate(panel);
                         }
@@ -88,6 +81,7 @@ pub fn DockTab(area: Area, group: NodeId, panel: PanelId) -> impl IntoView {
                             if (x - x0).abs() + (y - y0).abs() < DRAG_START {
                                 return;
                             }
+                            ev.capture_pointer();
                             area.begin_drag(panel, group, x, y);
                         } else {
                             area.drag_to(x, y);

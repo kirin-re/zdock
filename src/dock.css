@@ -175,7 +175,7 @@
     pointer-events: none;
 }
 
-.zd-tab__close.zui-button.zui-button {
+.zd-control.zd-tab__close.zui-button.zui-button {
     width: 18px;
     height: 18px;
     opacity: 0;
@@ -244,6 +244,7 @@
 }
 
 .zd-control.zui-button.zui-button {
+    box-sizing: border-box;
     width: 22px;
     height: 22px;
     min-width: 0;
@@ -453,7 +454,7 @@
     font-size: var(--zui-type-size-xs);
 }
 
-.zd-row__close.zui-button.zui-button {
+.zd-control.zd-row__close.zui-button.zui-button {
     width: 18px;
     height: 18px;
     opacity: 0;

@@ -5,7 +5,8 @@
    --zdock-panel          background of the dock and its panel frames
    --zdock-tab-bar        tab bar background
    --zdock-tab-active     background of the selected tab and of a dragged tab
-   --zdock-hover          hovered tabs and close buttons
+   --zdock-hover          hovered tabs
+   --zdock-close-hover    hovered close buttons
    --zdock-chrome-border  hairlines of tabs, tab bars and splitters, and the outline of a dragged tab
    --zdock-drop-target    the preview of where a dragged tab lands */
 
@@ -216,8 +217,12 @@
 }
 
 .zd-tab__close:hover {
-    background-color: var(--zdock-hover, var(--zui-color-accent));
+    background-color: var(--zdock-close-hover, color-mix(in oklab, var(--zui-color-foreground) 12%, transparent));
     color: var(--zui-color-foreground);
+}
+
+.zd-tab__close:active {
+    background-color: var(--zdock-close-hover, color-mix(in oklab, var(--zui-color-foreground) 18%, transparent));
 }
 
 /* Where a dragged tab would go among the tabs. */
@@ -465,8 +470,12 @@
 }
 
 .zd-row__close:hover {
-    background-color: var(--zdock-hover, var(--zui-color-accent));
+    background-color: var(--zdock-close-hover, color-mix(in oklab, var(--zui-color-foreground) 12%, transparent));
     color: var(--zui-color-foreground);
+}
+
+.zd-row__close:active {
+    background-color: var(--zdock-close-hover, color-mix(in oklab, var(--zui-color-foreground) 18%, transparent));
 }
 
 /* A panel that may not close now shows neither its close button nor its dot. */

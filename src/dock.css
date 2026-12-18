@@ -177,6 +177,8 @@
 }
 
 .zd-tab__close {
+    width: 18px;
+    height: 18px;
     display: flex;
     align-items: center;
     justify-content: center;

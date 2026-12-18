@@ -43,6 +43,14 @@ pub struct DockHost {
     /// The items are `zgui_ui` `MenuItem`s and `MenuSeparator`s, built each time the menu opens.
     /// The dock puts a separator after them, so they neither start nor end with one.
     pub menu: Rc<dyn Fn(PanelId) -> AnyView>,
+    /// Builds the host's items for the new-tab (`+`) menu of a group.
+    ///
+    /// Called each time the menu opens with the group's active panel so the host can place new
+    /// panels in that group via [`Place::Group`]. The items are `zgui_ui` `MenuItem`s and
+    /// `MenuSeparator`s. When `None`, no new-tab button is shown.
+    ///
+    /// [`Place::Group`]: crate::Place::Group
+    pub add_menu: Option<Rc<dyn Fn(PanelId) -> AnyView>>,
     /// The focused panel changed: a click inside it, a tab chosen, a panel activated.
     pub focused: Rc<dyn Fn(PanelId)>,
     /// Called when a tab is dragged out of the window and released there.
@@ -91,6 +99,7 @@ impl DockHost {
             content: Rc::new(content),
             close: Rc::new(close),
             menu: Rc::new(|_| AnyView::new(())),
+            add_menu: None,
             focused: Rc::new(|_| {}),
             dropped_outside: Rc::new(|_, _| {}),
             bar_pressed: None,
@@ -126,6 +135,13 @@ impl DockHost {
     #[must_use]
     pub fn with_menu(mut self, menu: impl Fn(PanelId) -> AnyView + 'static) -> Self {
         self.menu = Rc::new(menu);
+        self
+    }
+
+    /// Sets [`DockHost::add_menu`].
+    #[must_use]
+    pub fn with_add_menu(mut self, menu: impl Fn(PanelId) -> AnyView + 'static) -> Self {
+        self.add_menu = Some(Rc::new(menu));
         self
     }
 

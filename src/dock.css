@@ -271,6 +271,23 @@
     color: var(--zui-color-foreground);
 }
 
+.zd-tab-add-slot {
+    flex: none;
+    align-items: center;
+    padding-left: 2px;
+}
+
+.zd-tab-add {
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast, 100ms) ease;
+}
+
+.zd-strip:hover .zd-tab-add,
+.zd-tab-add[data-state="open"],
+.zd-tab-add:focus-visible {
+    opacity: 1;
+}
+
 /* ---- Panel bodies ------------------------------------------------------------------------ */
 
 .zd-body {

@@ -1,6 +1,7 @@
 //! Views of the dock: the area, the group frames and tab bars, the panel bodies, the dividers, and
 //! the feedback drawn during a drag.
 
+mod add_menu;
 pub(crate) mod area;
 mod body;
 mod close_slot;

@@ -5,6 +5,7 @@ use zgui::{component, view};
 
 use crate::PanelId;
 use crate::model::tree::NodeId;
+use crate::view::add_menu::AddTabMenuProps;
 use crate::view::area::{Area, Refs};
 use crate::view::controls::{Corner, GroupControlsProps, at_top_corner};
 use crate::view::insert_marker::InsertMarkerProps;
@@ -21,6 +22,7 @@ pub fn TabStrip(area: Area, id: NodeId) -> impl IntoView {
     let host = dock.host();
     let start_corner = host.as_ref().and_then(|h| h.start_corner.clone());
     let has_start_corner = start_corner.is_some();
+    let has_add_menu = host.as_ref().is_some_and(|h| h.add_menu.is_some());
     let bar = move |ev: &mut EventCx<'_, events::PointerDown>| {
         if ev.button == Some(PointerButton::Primary)
             && let Some(pressed) = host.as_ref().and_then(|h| h.bar_pressed.clone())
@@ -43,6 +45,7 @@ pub fn TabStrip(area: Area, id: NodeId) -> impl IntoView {
                 for panel in move || dock.tabs_in(id), key = |panel: &PanelId| *panel {
                     DockTab(area = area, group = id, panel = panel)
                 }
+                {has_add_menu.then(|| view! { AddTabMenu(area = area, id = id) }.into_view())}
                 InsertMarker(area = area, id = id)
             }
             GroupControls(area = area, id = id)
